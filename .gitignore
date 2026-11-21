@@ -1,0 +1,9 @@
+build/
+dataset/
+training/runs/
+training/
+export/
+*.onnx
+*.pt
+*.env
+*.mp4
