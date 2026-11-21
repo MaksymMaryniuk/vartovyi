@@ -1,11 +1,11 @@
-#include "Simple.hpp"
+#include "include/vt/Simple.hpp"
 #include <stdexcept>
 #include <utility>
 #include <opencv2/imgproc.hpp>
 #include <array>
 #include <iostream>
 #include <algorithm>
-#include "ModelConfig.hpp"
+#include "include/vt/ModelConfig.hpp"
 
 namespace vt {
 
@@ -310,7 +310,7 @@ Assessment RuleThreatAssessor::assess(const std::vector<Track>& tracks) {
         const float prox = std::max(0.f, std::min(1.f, 1.f - d / kProximityRefM));
         a.score += weightOf(t.cls) * prox;
         a.trackIds.push_back(t.id);
-        a.reason += std::string(name(t.cls)) + " #" + std::to_string(t.id)
+        a.reason += std::string(name_class(t.cls)) + " #" + std::to_string(t.id)
                   + ", ~" + std::to_string(static_cast<int>(d)) + " м, підтв. "
                   + std::to_string(t.hits) + " кадрів; ";
         if (!a.geo || d < a.geo->distanceM) a.geo = t.geo;  
@@ -334,13 +334,13 @@ std::optional<Alert> CooldownAlertPolicy::decide(const Assessment& a) {
     lastAlertFrame_ = tick_; lastLevel_ = a.level;
     Alert al;
     al.level = a.level; al.frameNumber = tick_; al.geo = a.geo;
-    al.message = std::string("Загроза ") + name(a.level) + ": " + a.reason + " Перейдіть в укриття.";
+    al.message = std::string("Загроза ") + name_threat(a.level) + ": " + a.reason + " Перейдіть в укриття.";
     return al;
 }
 
 // ---------- 7 ALERT DISPATCHER ----------
 void ConsoleAlertDispatcher::send(const Alert& al) {
-    std::cout << "[ALERT] " << name(al.level) << ": " << al.message << '\n';
+    std::cout << "[ALERT] " << name_threat(al.level) << ": " << al.message << '\n';
 }
 
 

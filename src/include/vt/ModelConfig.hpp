@@ -9,6 +9,8 @@ enum class Class {
     Vehicle = 1 
 };
 
+enum class Threat { None, Watch, Warning, Critical };
+
 inline bool isMilitary(Class c) { 
     return c == Class::Vehicle; 
 }
@@ -22,7 +24,7 @@ inline const std::vector<Class>& modelClassMapping() {
     return mapping_classes;
 }
 
-inline const char* name(Class c) {
+inline const char* name_class(Class c) {
     switch (c) {
         case Class::Vehicle: return "military-vehicle";
         case Class::Person:  return "person";
@@ -30,7 +32,7 @@ inline const char* name(Class c) {
     }
 }
 
-const char* name(Threat t) {
+inline const char* name_threat(Threat t) {
     switch (t) {
         case Threat::None:     return "NONE";
         case Threat::Watch:    return "WATCH";

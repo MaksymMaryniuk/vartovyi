@@ -1,12 +1,11 @@
 #include <iostream>
 #include <string>
-#include "Pipeline.hpp"
-#include "Simple.hpp"
-#include "Env.hpp"
-#include "Telegram.hpp"
+#include "include/vt/Pipeline.hpp"
+#include "include/vt/Simple.hpp"
+#include "include/vt/Env.hpp"
+#include "include/vt/Telegram.hpp"
 
-/// Вибір джерела за рядком: "video.mp4" | "rtsp://..." | "camera" | "camera:1".
-/// Повертає інтерфейс — решта системи не знає, звідки беруться кадри.
+
 static std::unique_ptr<vt::IVideoSource> makeSource(const std::string& spec) {
     if (spec.rfind("camera", 0) == 0) {
         int index = 0;
@@ -18,8 +17,8 @@ static std::unique_ptr<vt::IVideoSource> makeSource(const std::string& spec) {
     return std::make_unique<vt::FileVideoSource>(spec);
 }
 
-/// Composition root: єдине місце, де відомі конкретні класи.
-/// Запуск: ./vartovyi <video.mp4 | camera[:N]> <yolov9c.onnx>
+
+/// Launch: ./vartovyi <video.mp4 | camera[:N]> <yolov9c.onnx>
 int main(int argc, char** argv) {
     if (argc < 3) {
         std::cout << "usage: vartovyi <video.mp4 | rtsp://... | camera[:N]> <model.onnx>\n"
@@ -28,7 +27,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     try {
-        vt::Env env;   // читає .env з поточної директорії
+        vt::Env env;
         const std::string token = env.get("TG_BOT_TOKEN");
         std::unique_ptr<vt::IAlertDispatcher> dispatcher;
         if (token.empty()) {

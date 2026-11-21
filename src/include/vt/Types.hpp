@@ -7,11 +7,10 @@
 
 namespace vt {
 
-const char* name(Class c);
+inline const char* name_class(Class c);
 inline bool isMilitary(Class c);
 
-enum class Threat { None, Watch, Warning, Critical };
-const char* name(Threat t);
+inline const char* name_threat(Threat t);
 
 struct Box {
     float x = 0, y = 0, w = 0, h = 0;

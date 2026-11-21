@@ -1,4 +1,4 @@
-#include "Pipeline.hpp"
+#include "include/vt/Pipeline.hpp"
 #include <algorithm>
 #include <chrono>
 #include <iostream>
@@ -139,7 +139,7 @@ void Pipeline::drawOverlay(Frame& frame, const std::vector<Track>& tracks) const
 
         cv::rectangle(frame.image, r, kColors[c], t.missed > 0 ? 1 : 2);
 
-        std::string label = "#" + std::to_string(t.id) + ' ' + std::string(name(t.cls));
+        std::string label = "#" + std::to_string(t.id) + ' ' + std::string(name_class(t.cls));
         if (t.geo.has_value()) {
             label += " | " + std::to_string(static_cast<int>(t.geo->distanceM)) + "m, " 
                         + std::to_string(static_cast<int>(t.geo->bearingDeg)) + "deg";

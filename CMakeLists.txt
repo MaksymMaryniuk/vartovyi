@@ -11,7 +11,7 @@ add_executable(vartovyi
     src/main.cpp
     src/Pipeline.cpp
     src/Simple.cpp
-    src/Telegram.cpp                 # NEW: крок 7
+    src/Telegram.cpp            
 )
 
 target_link_libraries(vartovyi PRIVATE
