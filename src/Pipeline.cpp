@@ -1,4 +1,4 @@
-#include "include/vt/Pipeline.hpp"
+#include "vt/Pipeline.hpp"
 #include <algorithm>
 #include <chrono>
 #include <iostream>

@@ -3,14 +3,11 @@
 #include <string>
 #include <vector>
 #include <opencv2/core.hpp>
-#include "ModelConfig.hpp" 
+#include <config/ModelConfig.hpp>
+
+using namespace config;
 
 namespace vt {
-
-inline const char* name_class(Class c);
-inline bool isMilitary(Class c);
-
-inline const char* name_threat(Threat t);
 
 struct Box {
     float x = 0, y = 0, w = 0, h = 0;

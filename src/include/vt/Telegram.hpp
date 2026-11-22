@@ -4,9 +4,9 @@
 #include <mutex>
 #include <string>
 #include <thread>
-#include "Stages.hpp"
+#include "vt_core/Stages.hpp"
 
-namespace vt {
+namespace vt::Telegram {
 class TelegramDispatcher final : public IAlertDispatcher {
 public:
     TelegramDispatcher(std::string token, double camLat, double camLon,

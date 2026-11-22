@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 
-namespace vt {
+namespace config {
 
 // All model classes (must be equal to the num of models output aka data.yaml)
 enum class Class { 

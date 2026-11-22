@@ -4,7 +4,7 @@
 #include <mutex>
 #include <thread>
 #include <vector>
-#include "Stages.hpp"
+#include "vt_core/Stages.hpp"
 
 namespace vt {
 

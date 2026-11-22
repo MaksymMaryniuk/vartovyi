@@ -10,8 +10,14 @@ find_package(CURL REQUIRED)          # поза if(WIN32) — потрібен �
 add_executable(vartovyi
     src/main.cpp
     src/Pipeline.cpp
-    src/Simple.cpp
-    src/Telegram.cpp            
+    src/VideoSource.cpp
+    src/Assessor.cpp
+    src/Detector.cpp
+    src/GeoLocator.cpp
+    src/Tracker.cpp
+    src/Alerts.cpp
+    src/Telegram.cpp
+    src/Types.cpp            
 )
 
 target_link_libraries(vartovyi PRIVATE
@@ -21,10 +27,7 @@ target_link_libraries(vartovyi PRIVATE
 )
 target_compile_options(vartovyi PRIVATE -Wall -Wextra)
 
-# nlohmann/json — header-only; на MSYS2 вже на include-шляху.
-# Якщо компілятор його не бачить — розкоментуй:
-# find_package(nlohmann_json CONFIG REQUIRED)
-# target_link_libraries(vartovyi PRIVATE nlohmann_json::nlohmann_json)
+target_include_directories(vartovyi PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/include ${OpenCV_INCLUDE_DIRS})
 
 if(WIN32)
     # 1) DLL імпортованих цілей (OpenCV, CURL) — автоматично

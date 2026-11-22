@@ -7,3 +7,4 @@ export/
 *.pt
 *.env
 *.mp4
+.vscode/

@@ -1,5 +1,6 @@
-#include "include/vt/Telegram.hpp"
-#include "include/vt/Geo.hpp"
+#include "vt_core/Types.hpp"
+#include "vt/Telegram.hpp"
+#include "vt/Geo.hpp"
 #include <curl/curl.h>
 #include <nlohmann/json.hpp>
 #include <iostream>
@@ -12,21 +13,21 @@ static size_t writeCb(char* p, size_t s, size_t n, void* ud) {
     static_cast<std::string*>(ud)->append(p, s * n); return s * n;
 }
 
-TelegramDispatcher::TelegramDispatcher(std::string token, double camLat, double camLon,
+vt::Telegram::TelegramDispatcher::TelegramDispatcher(std::string token, double camLat, double camLon,
                                        double camHeadingDeg, double defaultRadiusKm)
     : token_(std::move(token)), base_("https://api.telegram.org/bot" + token_),
       camLat_(camLat), camLon_(camLon), camHeading_(camHeadingDeg), defRadius_(defaultRadiusKm) {
     curl_global_init(CURL_GLOBAL_DEFAULT);
     worker_ = std::thread(&TelegramDispatcher::pollLoop, this);
 }
-TelegramDispatcher::~TelegramDispatcher() {
+vt::Telegram::TelegramDispatcher::~TelegramDispatcher() {
     running_ = false;
     if (worker_.joinable()) worker_.join();
     curl_global_cleanup();
 }
 
 
-std::string TelegramDispatcher::httpGet(const std::string& url) {
+std::string vt::Telegram::TelegramDispatcher::httpGet(const std::string& url) {
     std::string out;
     CURL* c = curl_easy_init();
     if (!c) {
@@ -61,7 +62,7 @@ std::string TelegramDispatcher::httpGet(const std::string& url) {
 }
 
 
-std::string TelegramDispatcher::httpPost(
+std::string vt::Telegram::TelegramDispatcher::httpPost(
     const std::string& url,
     const std::string& body
 ) {
@@ -105,12 +106,12 @@ std::string TelegramDispatcher::httpPost(
     return out;
 }
 
-void TelegramDispatcher::reply(long long chat, const std::string& text) {
+void vt::Telegram::TelegramDispatcher::reply(long long chat, const std::string& text) {
     json j = {{"chat_id", chat}, {"text", text}};
     httpPost(base_ + "/sendMessage", j.dump());
 }
 
-void TelegramDispatcher::pollLoop() {
+void vt::Telegram::TelegramDispatcher::pollLoop() {
     while (running_) {
         try {
             auto body = httpGet(base_ + "/getUpdates?timeout=5&offset=" + std::to_string(offset_));
@@ -122,7 +123,7 @@ void TelegramDispatcher::pollLoop() {
     }
 }
 
-void TelegramDispatcher::handleUpdate(const std::string& body) {
+void vt::Telegram::TelegramDispatcher::handleUpdate(const std::string& body) {
     auto j = json::parse(body, nullptr, false);
     if (j.is_discarded() || !j.value("ok", false)) return;
     for (const auto& u : j["result"]) {
@@ -163,7 +164,7 @@ void TelegramDispatcher::handleUpdate(const std::string& body) {
     }
 }
 
-void TelegramDispatcher::send(const Alert& al) {
+void vt::Telegram::TelegramDispatcher::send(const Alert& al) {
     try {
         if (!al.geo) return;
         // камера-відносна ціль -> абсолютна точка

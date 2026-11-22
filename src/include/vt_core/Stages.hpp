@@ -1,6 +1,5 @@
 #pragma once
-#include "Types.hpp"
-#include "ModelConfig.hpp"
+#include "vt_core/Types.hpp"
 
 namespace vt {
 
